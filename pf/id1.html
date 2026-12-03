@@ -10,3 +10,197 @@
     <p>about git and github</p>
 </body>
 </html>
+................
+function App() { 
+  return ( 
+    <div> 
+      <h1>Hello React</h1> 
+      <p>This is my first React application.</p> 
+    </div> 
+  ); 
+} 
+ 
+export default App; 
+..................
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom"; 
+import Home from "./Home"; 
+import About from "./About"; 
+import Contact from "./Contact"; 
+ 
+function App() { 
+  return ( 
+    <BrowserRouter> 
+      <div> 
+        <h1>My React Website</h1> 
+ 
+        <nav> 
+          <Link to="/">Home</Link> |{" "} 
+          <Link to="/about">About</Link> |{" "} 
+          <Link to="/contact">Contact</Link> 
+        </nav> 
+ 
+        <hr /> 
+ 
+        <Routes> 
+          <Route path="/" element={<Home />} /> 
+          <Route path="/about" element={<About />} /> 
+          <Route path="/contact" element={<Contact />} /> 
+        </Routes> 
+      </div> 
+    </BrowserRouter> 
+  ); 
+} 
+export default App;
+...............
+import React, { useState } from "react"; 
+ 
+export default function RegistrationForm() { 
+  const [form, setForm] = useState({ name: "", email: "" }); 
+ 
+  function handleChange(e) { 
+    const { name, value } = e.target; 
+    setForm({ ...form, [name]: value }); 
+  } 
+ 
+  function handleSubmit(e) { 
+    e.preventDefault(); 
+    alert(`Name: ${form.name}\nEmail: ${form.email}`); 
+  } 
+ 
+  return ( 
+    <div style={{ padding: 20 }}> 
+      <h2>Registration Form</h2> 
+      <form onSubmit={handleSubmit}> 
+        <label> 
+          Name:{" "} 
+          <input 
+            type="text" 
+            name="name" 
+            value={form.name} 
+            onChange={handleChange} 
+            placeholder="Enter your name" 
+            required 
+          /> 
+        </label> 
+        <br /><br /> 
+        <label> 
+          Email:{" "} 
+          <input 
+            type="email" 
+            name="email" 
+            value={form.email} 
+            onChange={handleChange} 
+            placeholder="Enter your email" 
+            required 
+          /> 
+        </label> 
+        <br /><br /> 
+        <button type="submit">Submit</button> 
+      </form> 
+    </div> 
+  ); 
+} 
+
+App.js: 
+
+import React from "react"; 
+import RegistrationForm from "./components/RegistrationForm"; 
+ 
+export default function App() { 
+  return ( 
+    <div> 
+      <h1>React Form Example</h1> 
+      <RegistrationForm /> 
+    </div> 
+  ); 
+} 
+.....................
+PostsList.js: 
+
+import { useState, useEffect } from "react"; 
+import axios from "axios"; 
+ 
+export default function PostsList() { 
+  const [posts, setPosts] = useState([]); 
+ 
+  useEffect(() => { 
+    axios.get("https://jsonplaceholder.typicode.com/posts?_limit=5") 
+      .then(res => setPosts(res.data)) 
+      .catch(err => console.error(err)); 
+  }, []); 
+ 
+  return ( 
+    <div> 
+      <h3>Posts</h3> 
+      <ul> 
+        {posts.map(p => <li key={p.id}><b>{p.title}</b></li>)} 
+      </ul> 
+    </div> 
+  ); 
+} 
+
+App.js: 
+
+import React from "react"; 
+import PostsList from "./components/PostsList"; 
+ 
+export default function App() { 
+  return ( 
+    <div> 
+      <h1>React Axios Data Fetch Example</h1> 
+      <PostsList /> 
+    </div> 
+  ); 
+} 
+......................
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Registration form</h2>
+    <form id="regform">
+        <div><label>name:<input name="name"></label><span class="err"></span></div>
+        <div><label>email:<input name="email"></label><span class="err"></span></div>
+        <div><label>phone:<input name="phone"></label><span class="err"></span></div>
+        <div><label>password:<input type="password" name="password"></label><span class="err"></span></div>
+        <button type="submit">register</button>
+    </form>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="validate1.js"></script>
+</body>
+</html>
+
+$(document).ready(function(){
+    $("#regform").submit(function(e){
+        e.preventDefault();
+        let valid=true;
+        $(".err").text("");
+        let name=$("input[name='name']").val().trim();
+        let email=$("input[name='email']").val().trim();
+        let phone=$("input[name='phone']").val().trim();
+        let password=$("input[name='password']").val();
+        if (name == "") {
+            alert("Enter your name");
+            valid = false;
+        }
+        if(email==""||!email.includes("@")||!email.endsWith(".com")){
+            alert("enter valid mail");
+            valid=false;
+        }
+        if(phone==""||phone.length!=10){
+            alert("enter valid phone number");
+            valid=false;
+        }
+        if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/.test(password)){
+            alert("enter valid passwoed");
+            valid=false;
+        }
+        if(valid==true){
+            alert("from submitted succsefully");
+        }
+    });
+});
